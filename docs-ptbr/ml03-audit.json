@@ -1,0 +1,18 @@
+{
+  "base_commit": "248e4fee3cb65b5c8315fa07c6415b7865950040",
+  "target_total": 5722,
+  "seed_preserved": 1775,
+  "new_candidates": 3947,
+  "resource_coverage": 5722,
+  "missing": 0,
+  "candidate_counts": {
+    "pt_pt_adapted_draft": 3106,
+    "manual_draft": 199,
+    "pt_pt_adapted_draft_identical_english": 334,
+    "translation_memory": 308
+  },
+  "linguistic_review": "PENDING",
+  "xml_structure_format": "PASS",
+  "build": "NOT_RUN",
+  "runtime": "NOT_RUN"
+}

@@ -22,3 +22,11 @@ Translation seed reference: NuvioMedia/NuvioDesktop 1ece6d7ae5dbda29d0ab05952375
 4. For faithful native package use upstream documented build dependencies and exact upstream native artifacts where supported; if installing MSVC/MSYS2/Graal or changing package format requires approval, stop at gate. Do not ship with missing DLLs or optional feature loss. Smoke isolated profile data, screenshots, keyboard, controller, locale selection and playback before release.
 
 Tools: ChatGPT normal high for architecture and review; Python/Git for tests; Commander for local tasks; Gemini for bulk context review; Codex only if genuinely necessary. No paid translation API or Codex used. No tokens, personal files or logs published.
+
+## Latest confirmed evidence
+- Remote commit d449b7c2ed5a195de2d539b5c9106e7acdfa58f3 contains workflow .github/workflows/ptbr-validation.yml; GitHub connector published it without changing local OAuth scope.
+- CI run https://github.com/danilopagotto82/NuvioHTPC-Brasil/actions/runs/45986614989 completed success: validate PASS, upstream PASS. Scheduled cron is NOT active until workflow is on the default branch; original fork default branch preserved.
+- Final review queue: 3420 rows pending contextual review, 320 technical/identical reviewed list, 207 targeted corrections. Three additional official reference candidates not imported; no extra matches from Mobile, three from TV.
+- Hardcoded UI scan: 818 heuristic candidates, confirmed some visible navigation/calendar English; actual localization remains PENDING. Details and exact mission: docs-ptbr/ML03_MISSAO_FINAL.md.
+- Compile JDK21 process 22936 was active at last observation, Gradle resource generation passed and compileKotlinDesktop active. Kotlin daemon PID 6664 old generation 99.99%; thread dump shows generated-class postprocessing, no confirmed deadlock. Focused test chain PID 7336 waits up to 300 seconds for compile, runs only on BUILD SUCCESSFUL. No final result claimed. Check logs before retry. Do not kill unrelated Java processes.
+- Native packaging NOT_RUN; no installer or stable release. Scope unchanged and no paid API/Codex used.

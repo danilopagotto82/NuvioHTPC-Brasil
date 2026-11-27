@@ -1,0 +1,4 @@
+﻿type,key,status,source,commit,english,current,candidate
+string,collections_editor_focus_gif,unique_candidate,NuvioMedia/NuvioTV,764449f4cbf38195d42b33f744f08235d4959c85,"<string name=""collections_editor_focus_gif"">Focus GIF</string>","<string name=""collections_editor_focus_gif"">GIF em destaque</string>","<string name=""collections_editor_focus_gif"">GIF de foco</string>"
+string,hero_play_trailer,unique_candidate,NuvioMedia/NuvioTV,764449f4cbf38195d42b33f744f08235d4959c85,"<string name=""hero_play_trailer"">Play trailer</string>","<string name=""hero_play_trailer"">Reproduzir trailer</string>","<string name=""hero_play_trailer"">Assistir Trailer</string>"
+string,party_status_offline,unique_candidate,NuvioMedia/NuvioTV,764449f4cbf38195d42b33f744f08235d4959c85,"<string name=""party_status_offline"">Offline</string>","<string name=""party_status_offline"">Offline</string>","<string name=""party_status_offline"">Desconectado</string>"

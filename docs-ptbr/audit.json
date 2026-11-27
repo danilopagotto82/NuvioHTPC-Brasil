@@ -1,0 +1,18 @@
+{
+  "htpc_base": "37b537559ae3c291c9186d203ca63159a7483912",
+  "ptbr_source": "NuvioMedia/NuvioDesktop",
+  "ptbr_source_commit": "1ece6d7ae5dbda29d0ab05952375692a56d81078",
+  "target_total": 5722,
+  "pt_pt_total": 5455,
+  "seed_total": 1775,
+  "review_pending": 3947,
+  "counts": {
+    "english_source_changed": 118,
+    "reused_ptbr": 1775,
+    "missing_upstream_match": 3667,
+    "identical_to_english_review": 162
+  },
+  "validation": "PASS_XML_KEYS_FORMAT_STRUCTURE",
+  "build": "NOT_RUN",
+  "runtime": "NOT_RUN"
+}

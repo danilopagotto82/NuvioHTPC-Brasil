@@ -1,0 +1,54 @@
+name: PT-BR validation and upstream check
+on:
+  push:
+    branches: ['pt-br/**']
+    paths:
+      - 'composeApp/src/commonMain/composeResources/values*/**'
+      - 'scripts/ptbr_*.py'
+      - 'scripts/test_ptbr_validate.py'
+      - 'docs-ptbr/upstream-base.json'
+      - '.github/workflows/ptbr-validation.yml'
+  pull_request:
+    branches: ['pt-br/**']
+    paths:
+      - 'composeApp/src/commonMain/composeResources/values*/**'
+      - 'scripts/ptbr_*.py'
+      - 'scripts/test_ptbr_validate.py'
+      - 'docs-ptbr/upstream-base.json'
+      - '.github/workflows/ptbr-validation.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * *'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check resource parity and placeholders
+        run: |
+          python3 scripts/ptbr_validate.py
+          python3 -m unittest discover -s scripts -p test_ptbr_validate.py -v
+  upstream:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Detect stable upstream release and prepare review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE_TAG=$(python3 -c 'import json; print(json.load(open("docs-ptbr/upstream-base.json"))["tag"])')
+          git fetch --depth=1 --no-tags https://github.com/UmbraProjects/NuvioDesktop.git "refs/tags/$BASE_TAG:refs/ptbr-audit/$BASE_TAG"
+          python3 scripts/ptbr_check_upstream.py --report "${RUNNER_TEMP}/upstream-review.csv" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload changed resource review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: upstream-review
+          path: ${{ runner.temp }}/upstream-review.csv
+          if-no-files-found: ignore
+          retention-days: 7

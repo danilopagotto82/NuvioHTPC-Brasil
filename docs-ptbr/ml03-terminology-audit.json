@@ -1,0 +1,11 @@
+{
+  "terminology_changed": 344,
+  "review_status": {
+    "pending_context_review": 3171,
+    "terminology_pass_pending_context": 344,
+    "technical_or_identical_reviewed_list": 320,
+    "targeted_correction": 112
+  },
+  "structural": "PASS",
+  "context_review": "PENDING"
+}

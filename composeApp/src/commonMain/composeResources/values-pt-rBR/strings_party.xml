@@ -35,7 +35,8 @@
     <string name="party_host_only_title">Apenas eu posso controlar a reprodução</string>
     <string name="party_hosted_by">Organizado por %1$s</string>
     <string name="party_invite_copied">Convite copiado</string>
-    <string name="party_invite_message">Participe da minha sessão em grupo no Nuvio com o código %1$s\n%2$s</string>
+    <string name="party_invite_message">Participe da minha sessão em grupo no Nuvio com o código %1$s
+%2$s</string>
     <string name="party_join_action">Entrar</string>
     <string name="party_join_description">Insira o código de 6 caracteres que seu amigo compartilhou.</string>
     <string name="party_join_title">Entrar em uma sessão em grupo</string>
@@ -60,7 +61,7 @@
     <string name="party_shared_by">Compartilhado por %1$s</string>
     <string name="party_sign_in_required">Entre na sua conta Nuvio para usar as sessões em grupo.</string>
     <string name="party_source">Fonte da sessão</string>
-    <string name="party_start_action">Iniciar sessão em grupo</string>
+    <string name="party_start_action">Entrar em grupo</string>
     <string name="party_start_description">Convide seus amigos. Cada um reproduz de suas próprias fontes e todos ficam sincronizados.</string>
     <string name="party_start_title">Assistir junto</string>
     <string name="party_status_buffering">Carregando buffer</string>

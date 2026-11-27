@@ -1,0 +1,12 @@
+{
+  "context_corrections_and_grammar": 92,
+  "review_status": {
+    "pending_context_review": 3156,
+    "terminology_pass_pending_context": 267,
+    "technical_or_identical_reviewed_list": 320,
+    "targeted_context_correction": 92,
+    "targeted_correction": 112
+  },
+  "structure": "PASS",
+  "full_context_review": "PENDING"
+}

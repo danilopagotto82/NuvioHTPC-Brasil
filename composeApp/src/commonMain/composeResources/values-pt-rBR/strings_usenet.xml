@@ -1,7 +1,7 @@
 <resources>
     <string name="compose_settings_page_usenet">Usenet</string>
     <string name="usenet_add_indexer">Adicionar indexador</string>
-    <string name="usenet_add_provider">Adicionar fornecedor</string>
+    <string name="usenet_add_provider">Adicionar provedor</string>
     <string name="usenet_any">Qualquer</string>
     <string name="usenet_cache_nzb">Salvar arquivos NZB</string>
     <string name="usenet_cache_nzb_description">Abrir de novo um lançamento evita voltar baixando o NZB do indexador.</string>
@@ -9,10 +9,10 @@
     <string name="usenet_connections_count">%1$d ligações</string>
     <string name="usenet_delete">Excluir</string>
     <string name="usenet_dialog_indexer">Indexador Newznab</string>
-    <string name="usenet_dialog_provider">Fornecedor Usenet</string>
+    <string name="usenet_dialog_provider">Provedor Usenet</string>
     <string name="usenet_disabled">Desativado</string>
     <string name="usenet_enabled">Pesquisar nos meus indexadores</string>
-    <string name="usenet_enabled_description">Pesquisa cada título nos seus indexadores Newznab e reproduz lançamentos a partir dos seus fornecedores Usenet. Pesquisas e downloads vão deste PC diretamente para os seus indexadores e fornecedores, e contam para os limites deles.</string>
+    <string name="usenet_enabled_description">Pesquisa cada título nos seus indexadores Newznab e reproduz lançamentos a partir dos seus provedores Usenet. Pesquisas e downloads vão deste PC diretamente para os seus indexadores e provedores, e contam para os limites deles.</string>
     <string name="usenet_engine_missing">O motor Usenet não vem com esta versão, por isso os lançamentos não podem ser reproduzidos.</string>
     <string name="usenet_engine_profile">Uso de memória</string>
     <string name="usenet_exclude_full_disc">Ocultar discos Blu-ray e DVD completos</string>
@@ -39,10 +39,10 @@
     <string name="usenet_hits_left">Restam %1$d chamadas API hoje</string>
     <string name="usenet_indexer_auth">Recusou a chave API</string>
     <string name="usenet_indexer_fallback">Consultar prioridades baixas só quando preciso</string>
-    <string name="usenet_indexer_fallback_description">Saltar indexadores de prioridade mais baixa assim que um de prioridade mais alta encontre uma release que atinja a pontuação mínima abaixo (requer a Pontuação de streams; caso contrário, qualquer release restante para a alternativa).</string>
+    <string name="usenet_indexer_fallback_description">Pula indexadores de menor prioridade quando um de maior prioridade encontra um lançamento que atinge a pontuação mínima abaixo (requer Pontuação de fontes; caso contrário, qualquer lançamento restante interrompe a busca alternativa).</string>
     <string name="usenet_indexer_fetch_limit">Limite de obtenção</string>
-    <string name="usenet_indexer_fetch_limit_default">Predefinido</string>
-    <string name="usenet_indexer_fetch_limit_description">Máximo de releases lidos deste indexador por pesquisa (cada página de até 100 é uma chamada à API). Predefinido segue a configuração global; Tudo lê todas as páginas, até 3000 releases (útil para o NZBHydra).</string>
+    <string name="usenet_indexer_fetch_limit_default">Padrão</string>
+    <string name="usenet_indexer_fetch_limit_description">Máximo de releases lidos deste indexador por pesquisa (cada página de até 100 é uma chamada à API). Padrão segue a configuração global; Tudo lê todas as páginas, até 3000 releases (útil para o NZBHydra).</string>
     <string name="usenet_indexer_fetch_limit_row">Obter %1$s</string>
     <string name="usenet_indexer_paused">Em pausa: limite atingido</string>
     <string name="usenet_indexer_response">Respondeu com um erro</string>
@@ -50,7 +50,7 @@
     <string name="usenet_indexers_description">Indexadores Newznab onde pesquisar. Com o recurso ligado, prioridades mais baixas só são consultadas quando as mais altas não encontram nada.</string>
     <string name="usenet_info_avg_row">resposta média %1$s</string>
     <string name="usenet_info_close">Fechar</string>
-    <string name="usenet_info_description">Tempos de resposta, NZB obtidos e artigos em falta de cada fornecedor e indexador</string>
+    <string name="usenet_info_description">Tempos de resposta, NZB obtidos e artigos em falta de cada provedor e indexador</string>
     <string name="usenet_info_downloaded">%1$s transferidos · %2$s artigos · %3$d sessões</string>
     <string name="usenet_info_grabs">%1$d NZB obtidos · %2$d reproduzidos · %3$d com artigos em falta (%4$s) · %5$d outras falhas</string>
     <string name="usenet_info_indexers">Indexadores</string>
@@ -61,7 +61,7 @@
     <string name="usenet_info_missing_row">%1$s de artigos em falta</string>
     <string name="usenet_info_most_missing">Mais artigos em falta: %1$s, %2$s</string>
     <string name="usenet_info_nothing">Nada contado ainda: pesquise ou reproduza algo do Usenet.</string>
-    <string name="usenet_info_providers">Fornecedores</string>
+    <string name="usenet_info_providers">Provedores</string>
     <string name="usenet_info_reset">Restaurar contagens</string>
     <string name="usenet_info_response">Resposta média %1$s · mais lenta %2$s · %3$s falharam</string>
     <string name="usenet_info_searches">%1$d pesquisas · média %2$s · %3$d lançamentos · %4$d vazias · %5$d falharam</string>
@@ -72,7 +72,7 @@
     <string name="usenet_info_title">Info do Usenet</string>
     <string name="usenet_max_results">Resultados listados</string>
     <string name="usenet_min_resolution">Resolução mínima</string>
-    <string name="usenet_not_ready">Adicione um fornecedor e um indexador para começar.</string>
+    <string name="usenet_not_ready">Adicione um provedor e um indexador para começar.</string>
     <string name="usenet_priority_value">Prioridade %1$d</string>
     <string name="usenet_profile_balanced">Equilibrado</string>
     <string name="usenet_profile_low">Baixo</string>
@@ -89,14 +89,14 @@
     <string name="usenet_provider_tune_connections_running">A medir %1$d ligações…</string>
     <string name="usenet_provider_tune_data">Dados de teste transferidos: %1$s</string>
     <string name="usenet_provider_tune_fastest">%1$d ligações já chegam a %2$s Mbps.</string>
-    <string name="usenet_provider_tune_intro">Verifica quantas ligações a conta aceita e depois mede a velocidade de transferência nas portas do fornecedor e com cada vez mais ligações. Demora cerca de dois minutos e transfere muitos dados de teste: muitas vezes mais de 1 GB, e até cerca de 4 GB em uma linha rápida. Conta para uma conta de bloco. Não reproduza nada entretanto. Outros dispositivos a usar esta conta ao mesmo tempo baixam o limite encontrado. Nada é salvo até aplicar o resultado.</string>
+    <string name="usenet_provider_tune_intro">Verifica quantas ligações a conta aceita e depois mede a velocidade de transferência nas portas do provedor e com cada vez mais ligações. Demora cerca de dois minutos e transfere muitos dados de teste: muitas vezes mais de 1 GB, e até cerca de 4 GB em uma linha rápida. Conta para uma conta de bloco. Não reproduza nada entretanto. Outros dispositivos a usar esta conta ao mesmo tempo baixam o limite encontrado. Nada é salvo até aplicar o resultado.</string>
     <string name="usenet_provider_tune_limit">Limite de ligações: %1$d. A ligação próximo foi recusada.</string>
     <string name="usenet_provider_tune_limit_running">Verificando o limite de ligações: %1$d aceites até agora…</string>
-    <string name="usenet_provider_tune_missing">Este fornecedor não tem os artigos de teste, por isso não foi possível medir a velocidade.</string>
+    <string name="usenet_provider_tune_missing">Este provedor não tem os artigos de teste, por isso não foi possível medir a velocidade.</string>
     <string name="usenet_provider_tune_no_limit">Limite de ligações: nenhum encontrado até %1$d ligações.</string>
     <string name="usenet_provider_tune_over_limit">As %1$d ligações atuais estão acima do limite: a reprodução receberia ligações recusadas e pararia enquanto o motor as volta a tentar.</string>
     <string name="usenet_provider_tune_port_running">A medir a porta %1$d com %2$d ligações…</string>
-    <string name="usenet_provider_tune_preparing">Conectando ao fornecedor…</string>
+    <string name="usenet_provider_tune_preparing">Conectando ao provedor…</string>
     <string name="usenet_provider_tune_reading">Porta %1$d, %2$d ligações: %3$s Mbps</string>
     <string name="usenet_provider_tune_recommended">Recomendado: porta %1$d com %2$d ligações (agora porta %3$d com %4$d). Fica abaixo do limite e não é reduzido de outra forma.</string>
     <string name="usenet_provider_tune_start">Iniciar</string>
@@ -106,7 +106,7 @@
     <string name="usenet_provider_tune_title">Ajustar %1$s</string>
     <string name="usenet_provider_tune_too_slow">Chegou demasiado pouco para medir uma velocidade. Tente mais tarde.</string>
     <string name="usenet_provider_tune_unchanged">Nada a aplicar: a porta e as ligações atuais já são a melhor escolha.</string>
-    <string name="usenet_provider_unreachable">Não foi possível contactar o servidor</string>
+    <string name="usenet_provider_unreachable">Não foi possível contatar o servidor</string>
     <string name="usenet_providers_description">As suas contas Usenet (NNTP). Prioridades iguais dividem o trabalho; uma mais baixa só completa o que falta às outras.</string>
     <string name="usenet_save">Salvar</string>
     <string name="usenet_search_mode">Pesquisar por</string>
@@ -117,7 +117,7 @@
     <string name="usenet_search_mode_title">Só título</string>
     <string name="usenet_section_engine">Motor</string>
     <string name="usenet_section_indexers">Indexadores</string>
-    <string name="usenet_section_providers">Fornecedores</string>
+    <string name="usenet_section_providers">Provedores</string>
     <string name="usenet_section_results">Resultados</string>
     <string name="usenet_section_search">Usenet integrado</string>
     <string name="usenet_show_release_names">Mostrar nomes dos lançamentos</string>
@@ -135,7 +135,7 @@
     <string name="usenet_user_agent_custom">Personalizado</string>
     <string name="usenet_user_agent_custom_description">Enviado com cada pesquisa no indexador e cada transferência NZB.</string>
     <string name="usenet_user_agent_custom_title">User-Agent personalizado</string>
-    <string name="usenet_user_agent_description">Como as pesquisas e as downloads NZB se identificam perante os seus indexadores. Genérico envia o valor predefinido da biblioteca HTTP, sem o nome da app. Verifique as regras do seu indexador antes de o alterar.</string>
+    <string name="usenet_user_agent_description">Define como pesquisas e downloads de NZB se identificam nos indexadores. Genérico envia o valor padrão da biblioteca HTTP, sem o nome do aplicativo. Confira as regras do indexador antes de alterá-lo.</string>
     <string name="usenet_user_agent_generic">Genérico</string>
     <string name="usenet_user_agent_invalid">Use caracteres imprimíveis em uma só linha, até 256</string>
 </resources>

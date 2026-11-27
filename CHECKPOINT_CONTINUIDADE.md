@@ -1,21 +1,24 @@
-# Nuvio HTPC Brasil - checkpoint ML03 draft (2026-11-27)
+# Nuvio HTPC Brasil - checkpoint ML03 refinement / ML04 (2026-11-27)
 
-Scope: language-only fork of UmbraProjects/NuvioDesktop. Keep original name, GPL-3.0, UI, player, profiles, application ID and features. No other projects touched.
-Fork: https://github.com/danilopagotto82/NuvioHTPC-Brasil
-Checkout: D:\NuvioHTPC-Brasil
-Branch: pt-br/v1.17.0
-HTPC base: 37b537559ae3c291c9186d203ca63159a7483912
-Previous validated structural seed: 248e4fee3cb65b5c8315fa07c6415b7865950040
-PT-BR reference: NuvioMedia/NuvioDesktop 1ece6d7ae5dbda29d0ab05952375692a56d81078.
+Project: language-only fork of UmbraProjects/NuvioDesktop. Original app identity, GPL-3.0, UI, player, runtime behavior and user data must remain unchanged.
+Repo: https://github.com/danilopagotto82/NuvioHTPC-Brasil
+Checkout: D:\NuvioHTPC-Brasil, branch pt-br/v1.17.0.
+Upstream: v1.17.0, 37b537559ae3c291c9186d203ca63159a7483912.
+Previous remote checkpoint: c912860718a95280c3f64567bc686378b8f3fb4d.
+Translation seed reference: NuvioMedia/NuvioDesktop 1ece6d7ae5dbda29d0ab05952375692a56d81078.
 
-## Status
-ML01 fork/clone PASS; ML02 seed PASS (1775 reused).
-ML03 preliminary resource coverage 5722/5722, zero missing/extra/format-shape mismatches; validated twice. 1775 seed entries preserved, 3106 adapted PT-PT, 199 manual drafts, 308 same-English-text translation memory, 334 same-as-English from PT-PT. All new candidates need linguistic review; existing seed also needs contextual smoke test. Coverage is not language approval. Original locale directories unchanged. Portuguese (Brazil) selectable, not default. Build and runtime NOT_RUN.
-ML04 structural CI workflow prepared in local/ml03-with-ci commit 23ba3e0; push rejected because GitHub OAuth lacks workflow scope. Workflow is not on this published branch. Installer, release, visual approval, CI and automatic synchronization NOT_RUN. To publish workflow after explicit authorization, use GitHub credentials with workflow scope and add just the reviewed workflow from the preserved local branch.
+## Verified results
+- ML01 fork/clone PASS; ML02 coverage PASS, 5722/5722, no missing or extra resources.
+- ML03 preliminary draft: 117 targeted corrections, 344 terminology adjustments, 92 context/grammar corrections, 4 syntax fixes (overlap across passes). Enhanced validator checks resource shape, printf tokens, named tokens, escaped whitespace, URLs. 10 Python tests PASS. Full linguistic approval and hardcoded user-facing string audit PENDING; use review-queue-ml03.csv and the three audit JSON files. No claim of complete translation quality. PT-BR selectable, not default.
+- ML04 incremental scripts: ptbr_upstream_diff.py verified original English resources unchanged (5722); ptbr_check_upstream.py queried latest stable release, UP_TO_DATE v1.17.0. No automatic merge/release. Workflow from previous attempt local/ml03-with-ci @ 23ba3e0; CLI token lacks workflow scope. Remote workflow not yet confirmed. Default branch preserved.
+- ML05 first Kotlin compilation FAIL (JDK17 vs required JDK21). Portable Eclipse Temurin JDK21 21.0.13.1+2 downloaded under ignored .local-tools, SHA256 bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2 PASS. Second compile started with process-specific JAVA_HOME; log docs-ptbr/compile-jdk21.log, no global Java changes. Gradle converted Compose resources successfully; compile result must be checked. Three Kotlin locale tests added, NOT_RUN. Do not claim build PASS until final exit and verify after last resource changes.
+- Official release ZIP downloaded in .local-tools/upstream-v1.17.0; SHA256 04cd691253f22185c2e2cb5f50b485346365bead084473bbcf7fd0028cd713e5 PASS. Contains native Nuvio.exe, player_bridge, libmpv, quickjs, engine, whisper, Usenet and WebView2 DLLs but no JVM JARs. No binary patched. Packaging blocked by missing MSVC/MSYS2/CMake/native SDK/dependencies; do not disable required components. git submodule status reports missing vendor/TorrServer mapping upstream, do not rewrite upstream .gitmodules casually. Native Graal build uses JDK25. No installer, no smoke, no release.
+- Workspace contains only scoped project changes. Do not install over another Nuvio or touch DanPlus.
 
-## Next exact action
-Review docs-ptbr/review-queue-ml03.csv by feature against English and actual code contexts; prioritize untranslated-looking entries (334), changed source meaning, player, appearance, navigation, library, onboarding, errors, settings, then descriptions. Preserve tokens/markup/newlines; do not blindly translate technical brands or protocol identifiers. Rules in ptbr_draft_ml03.py were preliminary, not final Portuguese. Do not rerun seed/draft against this edited locale. Record review results per key in CSV; correct actual XML as needed. Use Gemini/Antigravity with available user login for bulk contextual language review (no paid API or install without permission); ChatGPT for final terminology and focused review; Codex only if needed for difficult integration/build. No automated translation service or external secret used so far.
-After review run python scripts/ptbr_validate.py; check visible Kotlin hardcoded strings separately. Perform consolidated Gradle Windows build as documented upstream; verify language selection, fallback, core screens and layout; do not install over an existing app or publish release before smoke.
+## Exact next actions
+1. Confirm current remote branch and compile PID/log. Run the focused BrazilianPortugueseLocaleTest with portable JDK21 (Gradle :composeApp:desktopTest --tests com.nuvio.app.features.settings.BrazilianPortugueseLocaleTest). Confirm exit; rerun resource conversion if previous build overlapped XML edits. Never report PASS for incomplete tests.
+2. Review remaining rows in docs-ptbr/review-queue-ml03.csv against English with contextual PT-BR, especially long technical instructions and remaining European grammar. No Gemini CLI available; use authenticated Gemini/Antigravity for economical bulk contextual review if accessible, no paid API. Never rerun seed/draft scripts over reviewed locale. Audit hardcoded user-facing Kotlin text.
+3. Publish validation workflow only via already authorized GitHub credentials with permission; if blocked, ask user to approve workflow scope. CI must pass and automatic update detection remains read-only until review. Default branch change and stable release require homologation.
+4. For faithful native package use upstream documented build dependencies and exact upstream native artifacts where supported; if installing MSVC/MSYS2/Graal or changing package format requires approval, stop at gate. Do not ship with missing DLLs or optional feature loss. Smoke isolated profile data, screenshots, keyboard, controller, locale selection and playback before release.
 
-## Upstream incremental procedure
-Read latest release with gh api repos/UmbraProjects/NuvioDesktop/releases/latest --jq .tag_name. Fetch the verified tag from upstream (not origin) and compare its English resources against 37b537559ae3c291c9186d203ca63159a7483912 with git diff --name-status and per-key comparison. Create isolated next-version branch from the verified upstream release; carry PT-BR changes only, preserve exact matches, put added/changed keys in review. Review any AppLanguage.kt conflicts, then run structural validator and one build/smoke. Never automatically overwrite a reviewed translation or publish a release without the gates. Scheduled sync is not active; fork default branch stays untouched.
+Tools: ChatGPT normal high for architecture and review; Python/Git for tests; Commander for local tasks; Gemini for bulk context review; Codex only if genuinely necessary. No paid translation API or Codex used. No tokens, personal files or logs published.

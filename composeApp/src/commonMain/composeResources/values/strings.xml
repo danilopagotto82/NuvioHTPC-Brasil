@@ -5315,4 +5315,8 @@
     <string name="settings_stream_scoring_apply_what_plays">Choosing what plays</string>
     <string name="settings_stream_scoring_apply_what_plays_desc">Best score lets this profile pick the stream for Play and the next episode. The same choice as Pick in Playback &gt; What plays.</string>
     <string name="settings_what_plays_local_position">%1$d of %2$d</string>
+    <string name="ptbr_nav_what_to_watch">What to watch</string>
+    <string name="ptbr_nav_voice_command">Voice command</string>
+    <string name="ptbr_calendar_finale">Finale</string>
+    <string name="ptbr_calendar_watched">✓ Watched</string>
 </resources>

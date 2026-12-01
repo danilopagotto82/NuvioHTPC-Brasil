@@ -5293,4 +5293,8 @@ Se tiveres uma exclusão do antivírus para o Nuvio, adiciona-lhe também a nova
     <string name="watched_episode_provider_success">Episódio marcado como visto no %1$s.</string>
     <string name="yamtrack_enter_both_a_url_and_a">Introduz um URL e um token</string>
     <string name="youtube_resolution_failed">Não foi possível carregar este vídeo do YouTube.</string>
+    <string name="ptbr_nav_what_to_watch">O que assistir?</string>
+    <string name="ptbr_nav_voice_command">Comando de voz</string>
+    <string name="ptbr_calendar_finale">Final de temporada</string>
+    <string name="ptbr_calendar_watched">✓ Assistido</string>
 </resources>

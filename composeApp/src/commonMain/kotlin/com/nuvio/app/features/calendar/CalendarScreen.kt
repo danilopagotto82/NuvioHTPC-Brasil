@@ -123,6 +123,17 @@ private val WEEKDAY_LABELS = arrayOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "
 private val WEEKDAY_FULL = arrayOf(
     "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
 )
+private fun brazilianCalendarLocale(): java.util.Locale? =
+    java.util.Locale.getDefault().takeIf { it.language == "pt" && it.country == "BR" }
+
+private fun calendarMonthName(month: Int): String =
+    brazilianCalendarLocale()?.let { java.time.Month.of(month).getDisplayName(java.time.format.TextStyle.FULL, it) }
+        ?: MONTH_NAMES[month - 1]
+
+private fun calendarWeekdayLabel(index: Int): String =
+    brazilianCalendarLocale()?.let { java.time.DayOfWeek.of(if (index == 0) 7 else index).getDisplayName(java.time.format.TextStyle.SHORT, it) }
+        ?: WEEKDAY_LABELS[index]
+
 private const val MONTH_GRID_MAX_WIDTH_DP = 1040
 private const val CELL_ASPECT = 0.75f // 3:4, as the tracker site draws its days
 private const val GRID_WEEKS = 6
@@ -484,7 +495,7 @@ private fun MonthNavHeader(
                 onClick = onPrev,
             )
             Text(
-                text = "${MONTH_NAMES[month - 1]} $year",
+                text = "${calendarMonthName(month)} $year",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -499,7 +510,7 @@ private fun MonthNavHeader(
             )
         }
         if (!isThisMonth) {
-            PillButton(text = "Today", onClick = onToday, modifier = Modifier.align(Alignment.CenterEnd))
+            PillButton(text = stringResource(Res.string.cw_airs_today_short), onClick = onToday, modifier = Modifier.align(Alignment.CenterEnd))
         }
     }
 }
@@ -581,7 +592,7 @@ private fun MonthCalendar(
         ) {
             for (i in 0 until 7) {
                 Text(
-                    text = WEEKDAY_LABELS[(WEEK_START + i) % 7],
+                    text = calendarWeekdayLabel((WEEK_START + i) % 7),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -933,11 +944,11 @@ private fun EntryRow(
                         )
                     }
                     if (finale) {
-                        CalendarChip(text = "Finale", accent = false)
+                        CalendarChip(text = stringResource(Res.string.ptbr_calendar_finale), accent = false)
                     }
                     if (watched) {
                         Text(
-                            text = "✓ Watched",
+                            text = stringResource(Res.string.ptbr_calendar_watched),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = accent,
@@ -1042,7 +1053,9 @@ private fun dayHeading(key: String, todayKey: String): String {
     val year = key.substring(0, 4).toIntOrNull() ?: return key
     val month = key.substring(5, 7).toIntOrNull() ?: return key
     val day = key.substring(8, 10).toIntOrNull() ?: return key
-    val date = "${WEEKDAY_FULL[dayOfWeekSundayZero(year, month, day)]} $day ${MONTH_NAMES[month - 1]}"
+    val date = brazilianCalendarLocale()?.let { locale ->
+        runCatching { java.time.LocalDate.of(year, month, day).format(java.time.format.DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", locale)) }.getOrNull()
+    } ?: "${WEEKDAY_FULL[dayOfWeekSundayZero(year, month, day)]} $day ${MONTH_NAMES[month - 1]}"
     val diff = runCatching {
         java.time.temporal.ChronoUnit.DAYS.between(java.time.LocalDate.parse(todayKey), java.time.LocalDate.parse(key))
     }.getOrNull()

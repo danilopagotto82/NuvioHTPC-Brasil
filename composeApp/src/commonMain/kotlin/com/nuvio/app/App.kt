@@ -7381,41 +7381,41 @@ private fun DesktopHoverSidebar(
                                 )
                             }
                             com.nuvio.app.features.navbar.NavBarEntry.Music -> DesktopSidebarItem( // fork:music
-                                label = "Music",
+                                label = stringResource(Res.string.compose_settings_page_music),
                                 selected = !gameModeOn && selectedTab == AppScreenTab.Music,
                                 expanded = false,
                                 onClick = { selectTab(AppScreenTab.Music) },
                             ) { color ->
                                 Icon(
                                     imageVector = Icons.Rounded.MusicNote,
-                                    contentDescription = "Music",
+                                    contentDescription = stringResource(Res.string.compose_settings_page_music),
                                     modifier = Modifier.size(DesktopSidebarIconSize),
                                     tint = color,
                                 )
                             }
                             com.nuvio.app.features.navbar.NavBarEntry.Tonight -> DesktopSidebarItem( // fork:tonight
-                                label = "What to watch",
+                                label = stringResource(Res.string.ptbr_nav_what_to_watch),
                                 selected = !gameModeOn && com.nuvio.app.features.tonight.TonightController.open.collectAsStateWithLifecycle().value,
                                 expanded = false,
                                 onClick = { com.nuvio.app.features.navbar.NavBarNavigation.request(entry) },
                             ) { color ->
                                 Icon(
                                     imageVector = Icons.Rounded.AutoAwesome,
-                                    contentDescription = "What to watch",
+                                    contentDescription = stringResource(Res.string.ptbr_nav_what_to_watch),
                                     modifier = Modifier.size(DesktopSidebarIconSize),
                                     tint = color,
                                 )
                             }
                             // Not a tab: game mode opens over the app (GameModeController).
                             com.nuvio.app.features.navbar.NavBarEntry.Games -> DesktopSidebarItem(
-                                label = "Games",
+                                label = stringResource(Res.string.compose_settings_page_games),
                                 selected = gameModeOn,
                                 expanded = false,
                                 onClick = { com.nuvio.app.features.navbar.NavBarNavigation.request(com.nuvio.app.features.navbar.NavBarEntry.Games) },
                             ) { color ->
                                 Icon(
                                     imageVector = Icons.Rounded.SportsEsports,
-                                    contentDescription = "Games",
+                                    contentDescription = stringResource(Res.string.compose_settings_page_games),
                                     modifier = Modifier.size(DesktopSidebarIconSize),
                                     tint = color,
                                 )
@@ -7460,14 +7460,14 @@ private fun DesktopSidebarVoiceItem() {
     val active = session is com.nuvio.app.features.voice.VoiceSessionState.Listening ||
         session is com.nuvio.app.features.voice.VoiceSessionState.Transcribing
     DesktopSidebarItem(
-        label = "Voice command",
+        label = stringResource(Res.string.ptbr_nav_voice_command),
         selected = active,
         expanded = false,
         onClick = com.nuvio.app.features.voice.VoiceControlRepository::toggleListening,
     ) { color ->
         Icon(
             imageVector = Icons.Rounded.Mic,
-            contentDescription = "Voice command",
+            contentDescription = stringResource(Res.string.ptbr_nav_voice_command),
             modifier = Modifier.size(DesktopSidebarIconSize),
             tint = color,
         )
@@ -8199,7 +8199,7 @@ private fun TabletFloatingTopBar(
                                     ) { iconModifier, iconTint ->
                                         Icon(
                                             imageVector = Icons.Rounded.MusicNote,
-                                            contentDescription = "Music",
+                                            contentDescription = stringResource(Res.string.compose_settings_page_music),
                                             modifier = iconModifier,
                                             tint = iconTint,
                                         )
@@ -8210,7 +8210,7 @@ private fun TabletFloatingTopBar(
                                     ) { iconModifier, iconTint ->
                                         Icon(
                                             imageVector = Icons.Rounded.AutoAwesome,
-                                            contentDescription = "What to watch",
+                                            contentDescription = stringResource(Res.string.ptbr_nav_what_to_watch),
                                             modifier = iconModifier,
                                             tint = iconTint,
                                         )
@@ -8222,7 +8222,7 @@ private fun TabletFloatingTopBar(
                                     ) { iconModifier, iconTint ->
                                         Icon(
                                             imageVector = Icons.Rounded.SportsEsports,
-                                            contentDescription = "Games",
+                                            contentDescription = stringResource(Res.string.compose_settings_page_games),
                                             modifier = iconModifier,
                                             tint = iconTint,
                                         )
